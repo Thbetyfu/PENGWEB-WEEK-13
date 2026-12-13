@@ -4,6 +4,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ServisModule } from './servis/servis.module.js';
+import { AiModule } from './ai/ai.module.js';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { ServisModule } from './servis/servis.module.js';
     PrismaModule,
     AuthModule,
     ServisModule,
+    AiModule,
   ],
   providers: [
     {

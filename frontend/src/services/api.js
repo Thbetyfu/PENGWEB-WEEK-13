@@ -8,6 +8,7 @@ export const URL_REFERENSI_MOTOR = "https://dummyjson.com/products/category/moto
 export const URL_BACKEND_BASE = "http://localhost:3001";
 export const URL_BACKEND_AUTH = `${URL_BACKEND_BASE}/auth`;
 export const URL_BACKEND_SERVIS = `${URL_BACKEND_BASE}/servis`;
+export const URL_BACKEND_AI = `${URL_BACKEND_BASE}/ai`;
 
 const TOKEN_STORAGE_KEY = "bengkelin_access_token";
 const USER_STORAGE_KEY = "bengkelin_user";
@@ -203,6 +204,32 @@ export async function deleteServisBackend(id) {
   });
   if (!res.ok) {
     throw await parseErrorResponse(res, "Gagal menghapus data");
+  }
+  return await res.json();
+}
+
+/**
+ * -------------------------------------------------------------
+ * FITUR AI (WEEK 13) - Teks keluhan bebas -> DRAF form servis
+ * Frontend hanya memanggil backend; API key AI tidak pernah ada di sini.
+ * -------------------------------------------------------------
+ */
+export async function parseServisAi(teks) {
+  let res;
+  try {
+    res = await fetch(`${URL_BACKEND_AI}/parse-servis`, {
+      method: "POST",
+      headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+      body: JSON.stringify({ teks }),
+    });
+  } catch {
+    throw new Error("Tidak dapat terhubung ke backend Bengkelin.");
+  }
+  if (!res.ok) {
+    if (res.status === 429) {
+      throw new Error("Terlalu sering memakai AI (maks 5x/menit). Tunggu sebentar.");
+    }
+    throw await parseErrorResponse(res, "Gagal memproses teks dengan AI");
   }
   return await res.json();
 }
